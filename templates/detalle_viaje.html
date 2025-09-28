@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Detalle del Viaje{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2>{{ viaje.destino }}</h2>
+    <p><strong>Descripción:</strong> {{ viaje.descripcion }}</p>
+    <p><strong>Fecha Inicio:</strong> {{ viaje.fecha_inicio }}</p>
+    <p><strong>Fecha Fin:</strong> {{ viaje.fecha_fin }}</p>
+    <h4>Usuarios que se han unido:</h4>
+    <ul>
+        {% for usuario in usuarios %}
+            <li>{{ usuario.nombre }} {{ usuario.apellido }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/dashboard" class="btn btn-secondary mt-2">Volver</a>
+</div>
+{% endblock %}
